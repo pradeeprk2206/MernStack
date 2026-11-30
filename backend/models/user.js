@@ -1,10 +1,10 @@
-const mangoose=require("mangoose")
-const userSchema=new mangoose.schema(
-    {
-        name:String,
-        email:String,
-        password:String,
-        age:Number 
-    }
-)
-module.exports=mangoose.module("user",userSchema);
+const mongoose = require("mongoose");
+
+const userSchema = new mongoose.Schema({
+    name: String,
+    email: String,
+    password: String,
+    age: Number
+})
+
+module.exports = mongoose.model("User", userSchema);

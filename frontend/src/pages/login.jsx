@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import image from "../assets/images.jpg";
+import API from "../components/api"
 
 function Login() {
   const location=useLocation();
   const navigate = useNavigate();
   const [logindata, setlogindata] = useState({
-    username: "",
     email: "",
     password: "",
   });
@@ -19,15 +19,21 @@ function Login() {
     });
   }
 
-  const formsubmit = (e) => {
+  const formsubmit = async(e) => {
     e.preventDefault();
-    if(registerdata.username===logindata.username && registerdata.email===logindata.email && registerdata.password===logindata.password){
+    try{
+      const response=await API.post("api/users/login",logindata)
+      if(response.data.success===true)
+      {
         alert("Login Successful")
-        navigate("/dashboard",{state:logindata})
+        navigate("/dashboard",{
+          state:response.data.userdata
+        })
+      }
     }
-    else{
-      console.log("Invalid credentials")
-
+    catch(error)
+    {
+      console.log(error.response?.data || error.message);
     }
   };
 

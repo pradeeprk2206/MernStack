@@ -3,14 +3,24 @@ import { registerschema } from "../components/formSchema/registerschema";
 import { useNavigate } from "react-router-dom";
 import { zodResolver } from "@hookform/resolvers/zod";
 import image from '../assets/images.jpg'
+import API from "../components/api"
 function Register(){
     const navigate=useNavigate();
     const{register,handleSubmit,formState:{errors}}=useForm({resolver:zodResolver(registerschema)})
-    function onSubmit1(data){
+    const onSubmit1=async(data) =>{
         console.log(data)
-        alert("register Success")
-        navigate("/",{state:data})
-    }
+        try{
+        const response=await API.post("/api/users/register",data)
+        if(response.data.success===true)
+        {
+          alert("Register Success")
+          navigate("/",{state:data})
+        }
+        
+    }catch(error)
+    {
+        console.log(error.response.data)
+    }}
     return(
         <>
         <h1 className="heading">Login Form</h1>
