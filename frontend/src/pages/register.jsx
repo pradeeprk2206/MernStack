@@ -26,7 +26,7 @@ function Register(){
         <h1 className="heading">Login Form</h1>
         <img src={image} className='image'/>
          <form className="form" onSubmit={handleSubmit(onSubmit1)}>
-          USERNAME  : <input type="text" className='name' required placeholder="Enter your UserName here" name='username' {...register("username")}/><br></br>
+          USERNAME  : <input type="text" className='name' required placeholder="Enter your UserName here" name='username' {...register("name")}/><br></br>
           <p>{errors.name?.message}</p>
           EMAIL : <input type="email" className='email' required placeholder="Enter your Email here" name='email' {...register("email")}/><br></br>
           <p>{errors.email?.message}</p>
@@ -34,7 +34,7 @@ function Register(){
           <p>{errors.password?.message}</p>
           AGE : <input type="number" className='age' required placeholder="Enter your Age here"  name='password' {...register("age")}/><br></br>
           <p>{errors.age?.message}</p>
-          <button type="SUBMIT" className='bg-amber-400'>Submit</button>
+          <button type="submit" className='bg-amber-400'>Submit</button>
          </form>
         </>
     )
