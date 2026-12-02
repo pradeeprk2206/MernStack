@@ -22,18 +22,17 @@ function Login() {
   const formsubmit = async(e) => {
     e.preventDefault();
     try{
-      const response=await API.post("api/users/login",logindata)
-      if(response.data.success===true)
-      {
-        alert("Login Successful")
-        navigate("/dashboard",{
-          state:response.data.userdata
-        })
-      }
+      const response = await API.post("/api/users/login", logindata)
+      if(response.data.success === true){
+        
+        localStorage.setItem("token", response.data.token)
+        
+        alert("login success");
+        navigate("/dashboard", {state: response.data.user})}
     }
     catch(error)
     {
-      console.log(error.response?.data || error.message);
+      console.log(error.response.data || error.message);
     }
   };
 

@@ -7,23 +7,25 @@ function Admindashboard(){
     useEffect(()=>{
         const getdata=async()=>
         {
-            try{
-                const response=await API.get("api/users/getusers")
-                if(response.data.success===true)
-                {
-                    setUserdata(response.data.data)
-                }
-                else{
-                    console.log("There is no data")
-                }
+          try {
+          const token = localStorage.getItem("token")
+          const response = await API.get("/api/users/getusers",{
+            headers:{
+              Authorization: `Bearer ${token}`  
             }
-            catch(error)
-            {
-                console.log(error.response.data)
-            }
+          });
+          if (response.data.success === true) {
+            setUserdata(response.data.data);
+          } else {
+            console.log(response.data.message);
+          }
+        } catch (error) {
+          console.error(error.response.data);
+        }
         }
         getdata()
-    },[])
+      }, []);
+    
 
     return(<>
         <h1>Welcome to Admin Dashboard</h1>
