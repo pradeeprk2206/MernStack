@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import image from "../assets/images.jpg";
 import API from "../components/api"
-
+import {jwtDecode} from 'jwt-decode'
 function Login() {
   const location=useLocation();
   const navigate = useNavigate();
@@ -22,13 +22,21 @@ function Login() {
   const formsubmit = async(e) => {
     e.preventDefault();
     try{
-      const response = await API.post("/api/users/login", logindata)
+      const response = await API.post("/api/auth/login", logindata)
+      console.log(response.data)
       if(response.data.success === true){
         
         localStorage.setItem("token", response.data.token)
+        const decode=jwtDecode(response.data.token)
+        if(decode.role==="admin"){
+             alert("login success");
+        navigate("/admin/dashboard", {state: response.data.user})}
         
-        alert("login success");
-        navigate("/dashboard", {state: response.data.user})}
+        else{
+          alert("Login for user successfull")
+          navigate("/dashboard",{state:response.data.user})
+        }
+      }
     }
     catch(error)
     {

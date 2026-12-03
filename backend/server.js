@@ -12,8 +12,12 @@ const app = express()
 app.use(cors())
 app.use(express.json())
 
-app.use("/api/users", userRoutes);
 
+const authRoutes=require("./routes/authroutes")
+const errormiddleware = require("./middleware/errorhandlingmiddleware")
+app.use("/api/users", userRoutes);
+app.use("/api/auth",authRoutes)
+app.use(errormiddleware)
 app.get("/api/get", (req, res) => {
   res.json({ message: "API is working" });
 });
