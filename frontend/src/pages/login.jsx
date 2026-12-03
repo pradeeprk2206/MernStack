@@ -51,7 +51,7 @@ function Login() {
        <div className="flex justify-center bg-gray-100 border border-e-black rounded-xl p-10  max-w-xs mx-auto ">
       <form className="space-y-5" onSubmit={formsubmit}  >
         USERNAME :{" "}
-        <input type="text" className="w-full border p-2 rounded" required placeholder="Enter your UserName here" name="username" value={logindata.username} onChange={handlechange}/>
+        <input type="text" className="w-full border p-2 rounded" required placeholder="Enter UserName here" name="username" value={logindata.username} onChange={handlechange}/>
         <br />
         EMAIL :{" "} <input type="email" className="w-full border p-2 rounded" required placeholder="Enter your Email here" name="email" value={logindata.email} onChange={handlechange} />
         <br />

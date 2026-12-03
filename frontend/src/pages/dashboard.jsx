@@ -23,7 +23,7 @@ function Dashboard() {
 
   return (
     <div className="dashboard-page">
-      <h1>My Dashboard</h1>
+      <h1> Dashboard</h1>
         <div className="user-card">
           <h2>Welcome, {user.name}</h2>
           <div>User ID: {user._id}</div>

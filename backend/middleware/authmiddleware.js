@@ -26,7 +26,7 @@ const authmiddleware = async (req, res, next) => {
     if(!user){
         return res.status(400).json({
             success: false,
-            message: "User account not found"
+            message: "user Account not found"
         })
     }
 
