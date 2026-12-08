@@ -23,10 +23,10 @@ function Login() {
     e.preventDefault();
     try{
       const response = await API.post("/api/auth/login", logindata)
-      console.log(response.data)
-      if(response.data.success === true){
-        
-        localStorage.setItem("token", response.data.token)
+        console.log(response.data)
+        if(response.data.success === true){
+          
+          localStorage.setItem("token", response.data.token)
         const decode=jwtDecode(response.data.token)
         if(decode.role==="admin"){
              alert("login success");
@@ -50,12 +50,12 @@ function Login() {
       <img src={image} className="mx-auto" alt="Login banner" />
        <div className="flex justify-center bg-gray-100 border border-e-black rounded-xl p-10  max-w-xs mx-auto ">
       <form className="space-y-5" onSubmit={formsubmit}  >
-        USERNAME :{" "}
+        USERNAME :
         <input type="text" className="w-full border p-2 rounded" required placeholder="Enter UserName here" name="username" value={logindata.username} onChange={handlechange}/>
         <br />
-        EMAIL :{" "} <input type="email" className="w-full border p-2 rounded" required placeholder="Enter your Email here" name="email" value={logindata.email} onChange={handlechange} />
+        EMAIL : <input type="email" className="w-full border p-2 rounded" required placeholder="Enter your Email here" name="email" value={logindata.email} onChange={handlechange} />
         <br />
-        PASSWORD :{" "} <input type="password" className="w-full border p-2 rounded"  required  placeholder="Enter your Password here"  name="password"  value={logindata.password}  onChange={handlechange}/>
+        PASSWORD : <input type="password" className="w-full border p-2 rounded"  required  placeholder="Enter your Password here"  name="password"  value={logindata.password}  onChange={handlechange}/>
         <br />
         <button type="submit" className="bg-amber-400 w-full border p-2 rounded">Submit </button>
       </form>

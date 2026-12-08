@@ -1,6 +1,6 @@
 const errormiddleware=(err,req,res,next)=>{
     const statuscode=err.statuscode||500
-    err.status(statuscode).json({
+    res.status(statuscode).json({
         success:false,
         message:err.message||"Internal server error"
     })
