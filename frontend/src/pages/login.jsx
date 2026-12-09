@@ -29,7 +29,7 @@ function Login() {
           localStorage.setItem("token", response.data.token)
         const decode=jwtDecode(response.data.token)
         if(decode.role==="admin"){
-             alert("login success");
+             alert("login Success");
         navigate("/admin/dashboard", {state: response.data.user})}
         
         else{
@@ -57,7 +57,7 @@ function Login() {
         <br />
         PASSWORD : <input type="password" className="w-full border p-2 rounded"  required  placeholder="Enter your Password here"  name="password"  value={logindata.password}  onChange={handlechange}/>
         <br />
-        <button type="submit" className="bg-amber-400 w-full border p-2 rounded">Submit </button>
+        <button type="submit" className="bg-amber-400 w-full border p-2">Submit </button>
       </form>
       </div>
     </>

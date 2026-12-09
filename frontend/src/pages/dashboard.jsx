@@ -25,8 +25,8 @@ function Dashboard() {
     <div className="dashboard-page">
       <h1> Dashboard</h1>
         <div className="user-card">
-          <h2>Welcome, {user.name}</h2>
-          <div>User ID: {user._id}</div>
+          <h2>welcome{user.name}</h2>
+          <div>User_ID: {user._id}</div>
           <div>Name: {user.name}</div>
           <div>Email: {user.email}</div>
           <div>Age: {user.age}</div>
