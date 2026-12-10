@@ -1,0 +1,9 @@
+import { GetBucketInventoryConfigurationRequest$ } from "@aws-sdk/client-s3"
+
+node_modules
+npm_debug.log
+.env
+.git
+.gitignore 
+Dockerfile
+.dockerignore

@@ -1,0 +1,197 @@
+.admin-tasks {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px;
+  color: #172b4d;
+}
+
+.admin-tasks__header,
+.admin-tasks__list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.admin-tasks__header {
+  margin-bottom: 24px;
+}
+
+.admin-tasks__header h1,
+.admin-tasks__form-section h2,
+.admin-tasks__list-section h2 {
+  margin: 0;
+}
+
+.admin-tasks__header p {
+  margin: 8px 0 0;
+  color: #64748b;
+}
+
+.admin-tasks__eyebrow {
+  color: #2563eb !important;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.admin-tasks button {
+  border: 0;
+  border-radius: 6px;
+  padding: 10px 14px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+
+.admin-tasks button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.admin-tasks__form-section,
+.admin-tasks__list-section {
+  margin-bottom: 24px;
+  padding: 24px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: white;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+}
+
+.admin-tasks__form {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.admin-tasks__form label {
+  display: grid;
+  gap: 7px;
+  font-weight: 600;
+}
+
+.admin-tasks__form input,
+.admin-tasks__form textarea,
+.admin-tasks__form select {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: white;
+  color: #172b4d;
+  font: inherit;
+}
+
+.admin-tasks__form textarea {
+  resize: vertical;
+}
+
+.admin-tasks__form-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.admin-tasks__form-actions,
+.admin-tasks__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-tasks .admin-tasks__cancel-button {
+  background: #64748b;
+}
+
+.admin-tasks__list-heading {
+  margin-bottom: 16px;
+}
+
+.admin-tasks__list-heading span {
+  display: grid;
+  min-width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  background: #eff6ff;
+  color: #2563eb;
+  font-weight: 700;
+}
+
+.admin-tasks__table-wrap {
+  overflow-x: auto;
+}
+
+.admin-tasks table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.admin-tasks th,
+.admin-tasks td {
+  padding: 13px 10px;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: top;
+}
+
+.admin-tasks th {
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+.admin-tasks__description {
+  display: block;
+  max-width: 320px;
+  margin-top: 5px;
+  color: #64748b;
+  overflow-wrap: anywhere;
+}
+
+.admin-tasks .admin-tasks__delete-button {
+  background: #dc2626;
+}
+
+.admin-tasks__error {
+  margin: 0 0 20px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.admin-tasks__empty {
+  margin: 0;
+  padding: 18px 0;
+  color: #64748b;
+}
+
+@media (max-width: 760px) {
+  .admin-tasks {
+    padding: 20px 14px;
+  }
+
+  .admin-tasks__header {
+    align-items: flex-start;
+  }
+
+  .admin-tasks__form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .admin-tasks__form-section,
+  .admin-tasks__list-section {
+    padding: 18px 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-tasks__form-row {
+    grid-template-columns: 1fr;
+  }
+}
