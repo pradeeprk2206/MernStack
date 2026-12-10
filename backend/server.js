@@ -11,7 +11,7 @@ connectDB()
 
 const taskRoutes = require("./routes/taskRoutes")
 const userRoutes = require("./routes/userRoutes")
-const authRoutes = require("./routes/authRoutes")
+const authRoutes = require("./routes/authroutes")
 const errorhandling = require("./middleware/errorhandlingmiddleware")
 const ratelimit = require("./middleware/ratelimitmiddleware")
 

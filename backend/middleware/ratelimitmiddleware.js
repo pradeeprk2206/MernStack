@@ -1,6 +1,6 @@
 const ratelimit=require("express-rate-limit");
 const limiter=ratelimit({
-    windowsms:1*60*1000,
+    windowMs:1*60*1000,
     limit:225,
     message:{
         success:false,
